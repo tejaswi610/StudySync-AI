@@ -1,0 +1,11 @@
+package com.studysync.backend.notes.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import java.util.UUID;
+
+public record CreateNoteRequest(
+        UUID topicId,
+        @NotBlank @Size(max = 200) String title,
+        @NotBlank @Size(max = 100000) String content) {
+}
