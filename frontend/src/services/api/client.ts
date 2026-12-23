@@ -8,6 +8,7 @@ export const api = axios.create({
 // Kept in memory only: never written to browser storage.
 let accessToken: string | null = null
 let onSessionExpired: () => void = () => {}
+let onForbidden: () => void = () => {}
 
 export function setAccessToken(token: string | null) {
   accessToken = token
@@ -15,6 +16,10 @@ export function setAccessToken(token: string | null) {
 
 export function setSessionExpiredHandler(handler: () => void) {
   onSessionExpired = handler
+}
+
+export function setForbiddenHandler(handler: () => void) {
+  onForbidden = handler
 }
 
 api.interceptors.request.use((config) => {
@@ -30,5 +35,7 @@ api.interceptors.response.use(undefined, (error: unknown) => {
     accessToken = null
     onSessionExpired()
   }
+  // A 403 keeps the session; the role may have changed, so let the app re-read it.
+  if (axios.isAxiosError(error) && error.response?.status === 403 && accessToken) onForbidden()
   return Promise.reject(error)
 })

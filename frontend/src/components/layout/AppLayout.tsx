@@ -1,6 +1,7 @@
-import { Moon, Sun } from 'lucide-react'
+import { LogOut, Moon, Sun } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { useAuth } from '@/features/auth/AuthContext'
 import { MobileNav } from './MobileNav'
 import { navigation } from './navigation'
 import { NavLinks } from './NavLinks'
@@ -9,6 +10,7 @@ import { useTheme } from './theme'
 export function AppLayout() {
   const { dark, toggle } = useTheme()
   const { pathname } = useLocation()
+  const { user, logout } = useAuth()
   const current = navigation.find((item) => item.path === pathname)
 
   return (
@@ -31,6 +33,8 @@ export function AppLayout() {
             aria-label={dark ? 'Use light theme' : 'Use dark theme'}>
             {dark ? <Sun /> : <Moon />}
           </Button>
+          <span className="hidden max-w-40 truncate text-sm sm:inline">{user?.fullName}</span>
+          <Button variant="outline" onClick={logout}><LogOut className="size-4" aria-hidden />Log out</Button>
         </div>
         <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-8"><Outlet /></main>
       </div>

@@ -6,6 +6,10 @@ import { RouterProvider } from 'react-router/dom'
 import { describe, expect, it, vi } from 'vitest'
 import { routes } from '@/app/routes'
 
+vi.mock('@/features/auth/AuthContext', async (original) => ({
+  ...(await original()),
+  useAuth: () => ({ user: { fullName: 'Teju', role: 'STUDENT' }, notice: null, logout: () => {} }),
+}))
 vi.mock('@/features/overview/api', () => ({
   getHealth: () => Promise.resolve({ status: 'UP', application: 'StudySync AI Backend' }),
 }))

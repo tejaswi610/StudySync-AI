@@ -1,6 +1,6 @@
 # Frontend architecture
 
-Status: Milestone 1 (foundation). Sign-in and feature pages are not built yet.
+Status: Milestones 1 (foundation) and 2 (authentication, profile). Learning features are not built yet.
 
 - `src/app`: providers, router, route table
 - `src/components`: `ui` (shadcn-style), `layout`, `feedback` (loading, empty, error), `common`
@@ -21,3 +21,11 @@ Needs Node 22.22 or newer (React Router 8).
     npm install
     npm run dev      # http://localhost:5173
     npm run build && npm run lint && npm test
+
+## Authentication files (`src/features/auth`)
+- `AuthProvider` owns the session; `AuthContext` exposes `useAuth`
+- `authService` calls the API; `schemas` mirror the backend validation rules
+- `guards`: `ProtectedRoute`, `GuestRoute`, `RequireRole`
+- `LoginPage`, `RegisterPage`, `AuthShell`, `formErrors`
+
+Tests: `src/test/auth.test.tsx` runs the real routes and Axios interceptors against a fake backend.
