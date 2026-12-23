@@ -1,0 +1,39 @@
+import { Moon, Sun } from 'lucide-react'
+import { Link, Outlet, useLocation } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { MobileNav } from './MobileNav'
+import { navigation } from './navigation'
+import { NavLinks } from './NavLinks'
+import { useTheme } from './theme'
+
+export function AppLayout() {
+  const { dark, toggle } = useTheme()
+  const { pathname } = useLocation()
+  const current = navigation.find((item) => item.path === pathname)
+
+  return (
+    <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:bg-card focus:p-3">Skip to content</a>
+      <aside className="sticky top-0 hidden h-dvh border-r border-border bg-card p-4 lg:block">
+        <p className="mb-6 px-3 text-xl font-bold">StudySync AI</p>
+        <NavLinks />
+      </aside>
+      <div className="min-w-0">
+        <div className="flex h-16 items-center gap-3 border-b border-border px-4 sm:px-8">
+          <MobileNav />
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <ol className="flex gap-2">
+              <li><Link to="/" className="hover:underline">Home</Link></li>
+              {pathname !== '/' && <li aria-current="page">/ {current?.label ?? 'Not found'}</li>}
+            </ol>
+          </nav>
+          <Button variant="ghost" size="icon" className="ml-auto" onClick={toggle}
+            aria-label={dark ? 'Use light theme' : 'Use dark theme'}>
+            {dark ? <Sun /> : <Moon />}
+          </Button>
+        </div>
+        <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-8"><Outlet /></main>
+      </div>
+    </div>
+  )
+}

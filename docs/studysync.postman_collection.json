@@ -1,0 +1,671 @@
+{
+ "info": {
+  "name": "StudySync AI",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8080"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "branchId",
+   "value": ""
+  },
+  {
+   "key": "subjectId",
+   "value": ""
+  },
+  {
+   "key": "topicId",
+   "value": ""
+  },
+  {
+   "key": "noteId",
+   "value": ""
+  },
+  {
+   "key": "planId",
+   "value": ""
+  },
+  {
+   "key": "taskId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "POST /api/auth/register",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/auth/register",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"fullName\": \"Teju\",\n  \"email\": \"you@example.com\",\n  \"password\": \"change-me-123\"\n}"
+    }
+   }
+  },
+  {
+   "name": "POST /api/auth/login",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"you@example.com\",\n  \"password\": \"change-me-123\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/auth/me",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/auth/me",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/users/me",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/users/me",
+    "header": []
+   }
+  },
+  {
+   "name": "PATCH /api/users/me",
+   "request": {
+    "method": "PATCH",
+    "url": "{{baseUrl}}/api/users/me",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"fullName\": \"Teju\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/health",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/health",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/branches",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/branches",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Computer Science\",\n  \"code\": \"CSE\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/branches",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/branches",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/branches/{{branchId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/branches/{{branchId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/branches/{{branchId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/branches/{{branchId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Computer Science\",\n  \"code\": \"CSE\"\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/branches/{{branchId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/branches/{{branchId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/subjects",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/subjects",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"branchId\": \"{{branchId}}\",\n  \"name\": \"DBMS\",\n  \"code\": \"CS301\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/subjects?page=0&size=20",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/subjects?page=0&size=20",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/subjects/{{subjectId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/subjects/{{subjectId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/branches/{{branchId}}/subjects",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/branches/{{branchId}}/subjects",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/subjects/{{subjectId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/subjects/{{subjectId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"branchId\": \"{{branchId}}\",\n  \"name\": \"DBMS\",\n  \"code\": \"CS301\"\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/subjects/{{subjectId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/subjects/{{subjectId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/subjects/{{subjectId}}/topics",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/subjects/{{subjectId}}/topics",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Joins\",\n  \"description\": \"SQL joins\",\n  \"sequenceNumber\": 1\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/subjects/{{subjectId}}/topics",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/subjects/{{subjectId}}/topics",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/subjects/{{subjectId}}/topics/order",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/subjects/{{subjectId}}/topics/order",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"orderedTopicIds\": [\n    \"{{topicId}}\"\n  ]\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/topics/{{topicId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/topics/{{topicId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/topics/{{topicId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/topics/{{topicId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Joins\",\n  \"description\": \"SQL joins\",\n  \"sequenceNumber\": 1\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/topics/{{topicId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/topics/{{topicId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/me/subjects/{{subjectId}}",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/me/subjects/{{subjectId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "DELETE /api/me/subjects/{{subjectId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/me/subjects/{{subjectId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/me/subjects",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/me/subjects",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/me/progress",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/me/progress",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/me/progress/{{topicId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/me/progress/{{topicId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/me/progress/{{topicId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/me/progress/{{topicId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"masteryScore\": 40\n}"
+    }
+   }
+  },
+  {
+   "name": "PATCH /api/me/progress/{{topicId}}/complete",
+   "request": {
+    "method": "PATCH",
+    "url": "{{baseUrl}}/api/me/progress/{{topicId}}/complete",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/me/progress/weak",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/me/progress/weak",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/me/progress/revision",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/me/progress/revision",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/me/progress/summary",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/me/progress/summary",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/notes",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/notes",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"topicId\": null,\n  \"title\": \"My note\",\n  \"content\": \"Text\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/notes",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/notes",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/notes/{{noteId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/notes/{{noteId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/notes/{{noteId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/notes/{{noteId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"topicId\": null,\n  \"title\": \"My note\",\n  \"content\": \"Text\"\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/notes/{{noteId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/notes/{{noteId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/notes/search?keyword=join",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/notes/search?keyword=join",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/topics/{{topicId}}/notes",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/topics/{{topicId}}/notes",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /api/study-plans",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/study-plans",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Exam prep\",\n  \"startDate\": \"2026-12-23\",\n  \"endDate\": \"2027-01-31\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/study-plans",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/study-plans",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/study-plans/{{planId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/study-plans/{{planId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/study-plans/{{planId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/study-plans/{{planId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Exam prep\",\n  \"startDate\": \"2026-12-23\",\n  \"endDate\": \"2027-01-31\"\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/study-plans/{{planId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/study-plans/{{planId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PATCH /api/study-plans/{{planId}}/status",
+   "request": {
+    "method": "PATCH",
+    "url": "{{baseUrl}}/api/study-plans/{{planId}}/status",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"status\": \"PAUSED\"\n}"
+    }
+   }
+  },
+  {
+   "name": "POST /api/study-plans/{{planId}}/tasks",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/study-plans/{{planId}}/tasks",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"topicId\": null,\n  \"title\": \"Revise\",\n  \"scheduledDate\": \"2026-12-24\",\n  \"estimatedMinutes\": 45\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/study-plans/{{planId}}/tasks",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/study-plans/{{planId}}/tasks",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/tasks/{{taskId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /api/tasks/{{taskId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"topicId\": null,\n  \"title\": \"Revise\",\n  \"scheduledDate\": \"2026-12-24\",\n  \"estimatedMinutes\": 45\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /api/tasks/{{taskId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PATCH /api/tasks/{{taskId}}/status",
+   "request": {
+    "method": "PATCH",
+    "url": "{{baseUrl}}/api/tasks/{{taskId}}/status",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+    }
+   }
+  },
+  {
+   "name": "GET /api/tasks/today",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/today",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/tasks/upcoming",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/upcoming",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/tasks/overdue",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/tasks/overdue",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /api/dashboard",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/dashboard",
+    "header": []
+   }
+  }
+ ]
+}
