@@ -1,6 +1,6 @@
 # Frontend architecture
 
-Status: Milestones 1 (foundation) and 2 (authentication, profile). Learning features are not built yet.
+Status: foundation, authentication, profile and the academic experience (Milestone 3, including notes and study plans).
 
 - `src/app`: providers, router, route table
 - `src/components`: `ui` (shadcn-style), `layout`, `feedback` (loading, empty, error), `common`
@@ -29,3 +29,12 @@ Needs Node 22.22 or newer (React Router 8).
 - `LoginPage`, `RegisterPage`, `AuthShell`, `formErrors`
 
 Tests: `src/test/auth.test.tsx` runs the real routes and Axios interceptors against a fake backend.
+
+## Academic features
+- `features/academic` (subjects, enrolment, topics), `progress`, `dashboard`, `notes`, `study-plans`, `admin`
+- Each has its API calls and query hooks; shared response types are in `types/domain.ts`
+- `services/api/http.ts` wraps the one Axios client
+- `hooks/useAction` refreshes query groups after a change; `hooks/useSubmitForm` adds Zod validation
+  and puts server errors on fields
+- Pages are loaded on demand (`app/lazyPages.ts`)
+- Tests: `src/test/milestone3.test.tsx`

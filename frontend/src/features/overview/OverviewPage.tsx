@@ -13,7 +13,7 @@ export function OverviewPage() {
 
   return (
     <>
-      <PageHeader title={`Welcome, ${user?.fullName ?? ''}`} description="Your subjects, notes and study plans will live here." />
+      <PageHeader title={`Welcome, ${user?.fullName ?? ''}`} description="Check the server connection, or open your dashboard from the menu." />
       {notice === 'registered' && <p role="status" className="mb-4 font-semibold">Account created. You are signed in.</p>}
       {health.isPending && <LoadingState label="Checking the server" />}
       {health.isError && <ErrorState message={toApiError(health.error).message} onRetry={() => void health.refetch()} />}

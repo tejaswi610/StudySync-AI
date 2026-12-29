@@ -1,5 +1,7 @@
 import { LogOut, Moon, Sun } from 'lucide-react'
+import { Suspense } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
+import { LoadingState } from '@/components/feedback/states'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/features/auth/AuthContext'
 import { MobileNav } from './MobileNav'
@@ -11,7 +13,8 @@ export function AppLayout() {
   const { dark, toggle } = useTheme()
   const { pathname } = useLocation()
   const { user, logout } = useAuth()
-  const current = navigation.find((item) => item.path === pathname)
+  // Detail pages take the name of their section.
+  const current = navigation.find((item) => item.path !== '/' && pathname.startsWith(item.path))
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
@@ -36,7 +39,7 @@ export function AppLayout() {
           <span className="hidden max-w-40 truncate text-sm sm:inline">{user?.fullName}</span>
           <Button variant="outline" onClick={logout}><LogOut className="size-4" aria-hidden />Log out</Button>
         </div>
-        <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-8"><Outlet /></main>
+        <main id="main" className="mx-auto max-w-5xl px-4 py-8 sm:px-8"><Suspense key={pathname} fallback={<LoadingState />}><Outlet /></Suspense></main>
       </div>
     </div>
   )

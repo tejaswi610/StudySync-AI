@@ -36,6 +36,6 @@ describe('layout and routing', () => {
     await user.click(screen.getByRole('button', { name: 'Open navigation' }))
     await user.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Notes' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Notes' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Notes' })).toBeInTheDocument()
   })
 })
